@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>T.clothes14</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to bottom, #f5f1eb, #ebe3d8);
+      color: #222;
+      overflow-x: hidden;
+    }
+
+    header {
+      backdrop-filter: blur(10px);
+      background: #111827;
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      transition: all 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #d4b483;
+    }
+
+    .hero {
+      height: 90vh;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=1200');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 20px;
+    }
+
+    .hero-content h1 {
+      font-size: 60px;
+      margin-bottom: 20px;
+    }
+
+    .hero-content p {
+      font-size: 20px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #d4b483;
+      color: #111;
+      padding: 14px 35px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: white;
+      transform: scale(1.05);
+    }
+
+    .section-title {
+      text-align: center;
+      margin: 70px 0 30px;
+      font-size: 40px;
+      color: #111827;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      padding: 0 40px 80px;
+    }
+
+    .product-card {
+      position: relative;
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+      transition: 0.3s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+
+    .product-info {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .product-info h3 {
+      margin-bottom: 10px;
+      font-size: 22px;
+    }
+
+    .price {
+      color: #b68a4c;
+      font-size: 20px;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+
+    .features {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      padding: 40px;
+      background: #111827;
+      color: white;
+    }
+
+    .feature-box {
+      text-align: center;
+      width: 250px;
+    }
+
+    .feature-box h3 {
+      margin: 15px 0;
+    }
+
+    .contact {
+      padding: 80px 20px;
+      text-align: center;
+      background: white;
+    }
+
+    .contact h2 {
+      font-size: 40px;
+      margin-bottom: 20px;
+    }
+
+    .contact p {
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      background: #111827;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    
+.hero-content {
+  animation: fadeUp 1s ease;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.product-card::before {
+  content: '🔥 Trending';
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: #111827;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.products {
+  animation: fadeUp 1s ease;
+}
+
+@media(max-width:768px){
+      .hero-content h1 {
+        font-size: 38px;
+      }
+
+      header {
+        flex-direction: column;
+        gap: 15px;
+  animation: popupAnim 0.3s ease;
+      }
+    }
+  .admin-panel {
+  padding: 60px 20px;
+  background: #f8f8f8;
+}
+
+.admin-login {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.admin-login input {
+  padding: 12px;
+  width: 250px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+.admin-login button {
+  padding: 12px 20px;
+  border: none;
+  background: #111827;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.order-card {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.order-card button {
+  margin-top: 10px;
+  background: crimson;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+@keyframes popupAnim {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.popup-content::-webkit-scrollbar {
+  width: 5px;
+}
+
+.popup-content::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 20px;
+}
+
+.popup-content {
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.top-bar {
+  background: #000;
+  color: white;
+  text-align: center;
+  padding: 10px;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.hero {
+  position: relative;
+}
+
+.overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.45);
+  top: 0;
+  left: 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.premium-tag {
+  background: rgba(255,255,255,0.15);
+  padding: 10px 18px;
+  border-radius: 30px;
+  font-size: 14px;
+  border: 1px solid rgba(255,255,255,0.2);
+  display: inline-block;
+  margin-bottom: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.hero-content h1 {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-weight: 800;
+}
+
+.sale-banner {
+  grid-column: 1/-1;
+  background: linear-gradient(45deg,#111827,#b68a4c);
+  color: white;
+  padding: 18px;
+  text-align: center;
+  border-radius: 20px;
+  font-size: 20px;
+  font-weight: bold;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.product-card img {
+  transition: transform 0.5s ease;
+}
+
+.product-card:hover img {
+  transform: scale(1.08);
+}
+
+.product-info h3 {
+  font-size: 24px;
+}
+
+.price {
+  font-size: 24px;
+}
+
+.contact {
+  background: linear-gradient(to right,#111827,#1f2937);
+  color: white;
+}
+
+.contact p {
+  opacity: 0.9;
+}
+
+.admin-panel {
+  background: linear-gradient(to bottom,#f5f1eb,#fff);
+}
+
+.order-card {
+  border-left: 5px solid #111827;
+}
+
+.popup-content {
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #111827;
+  border-radius: 20px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  🚚 توصيل سريع لجميع الولايات | 💎 جودة ممتازة | 🔒 الدفع عند الاستلام
+</div>
+
+<header>
+  <div class="logo">T.clothes14</div>
+  <nav>
+    <a href="#home">الرئيسية</a>
+    <a href="#products">المنتجات</a>
+    <a href="#contact">اتصل بنا</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="overlay"></div>
+  <div class="hero-content">
+    <span class="premium-tag">NEW COLLECTION 2026</span>
+    <h1>Elevate Your Style</h1>
+    <p>ستايل فاخر | جودة Premium | توصيل سريع لكل الجزائر</p>
+    <a href="#products" class="btn">تسوق الآن</a>
+  </div>
+</section>
+
+<h2 class="section-title" id="products">أفضل المنتجات</h2>
+
+<section class="products">
+
+  <div class="sale-banner">
+    🔥 تخفيضات خاصة هذا الأسبوع حتى 30%
+  </div>
+  <div class="product-card">
+    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=1200" alt="Tshirt">
+    <div class="product-info">
+      <h3>Oversize T-Shirt</h3>
+      <div class="price">4500 DA</div>
+      <a href="#contact" class="btn">اطلب الآن</a>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?q=80&w=1200" alt="hoodie">
+    <div class="product-info">
+      <h3>Modern Hoodie</h3>
+      <div class="price">7800 DA</div>
+      <a href="#contact" class="btn">اطلب الآن</a>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=1200" alt="fashion">
+    <div class="product-info">
+      <h3>Street Style</h3>
+      <div class="price">5200 DA</div>
+      <a href="#contact" class="btn">اطلب الآن</a>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="feature-box">
+    <h3>🚚 توصيل سريع</h3>
+    <p>نوصل لجميع الولايات</p>
+  </div>
+
+  <div class="feature-box">
+    <h3>💎 جودة ممتازة</h3>
+    <p>خامات مريحة وعصرية</p>
+  </div>
+
+  <div class="feature-box">
+    <h3>🔒 دفع آمن</h3>
+    <p>الدفع عند الاستلام</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>تواصل معنا</h2>
+  <p>📞 0558179845</p>
+  <p>📍 الجزائر</p>
+  <p>Instagram: @T.clothes14</p>
+</section>
+
+<section class="admin-panel">
+  <h2 class="section-title">لوحة التحكم</h2>
+
+  <div class="admin-login" id="loginBox">
+    <input type="password" id="adminPassword" placeholder="ادخل كلمة السر">
+    <button onclick="loginAdmin()">دخول</button>
+  </div>
+
+  <div id="adminDashboard" style="display:none; padding:30px;">
+    <h3>📦 الطلبات</h3>
+    <div id="ordersContainer"></div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 T.clothes14 - جميع الحقوق محفوظة</p>
+</footer>
+
+
+<script>
+const products = document.querySelectorAll('.product-card');
+
+products.forEach(product => {
+  const btn = product.querySelector('.btn');
+
+  btn.addEventListener('click', function(e){
+    e.preventDefault();
+
+    const productName = product.querySelector('h3').innerText;
+
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+
+    const popup = document.createElement('div');
+    popup.classList.add('popup');
+
+    popup.innerHTML = `
+      <div class="popup-content">
+        <h2>${productName}</h2>
+
+        <label>المقاس:</label>
+        <select>
+          <option>S</option>
+          <option>M</option>
+          <option>L</option>
+          <option>XL</option>
+        </select>
+
+        <label>اللون:</label>
+        <select>
+          <option>أسود</option>
+          <option>أبيض</option>
+          <option>بيج</option>
+          <option>كحلي</option>
+        </select>
+
+        <label>الكمية:</label>
+        <input type="number" value="1" min="1">
+
+        <label>الاسم:</label>
+        <input type="text" class="customer-name" placeholder="ادخل اسمك">
+
+        <label>اللقب:</label>
+        <input type="text" class="customer-lastname" placeholder="ادخل لقبك">
+
+        <label>رقم الهاتف:</label>
+        <input type="tel" class="customer-phone" placeholder="0555xxxxxx">
+
+        <label>الولاية:</label>
+        <input type="text" class="customer-wilaya" placeholder="اختر الولاية">
+
+        <label>البلدية:</label>
+        <input type="text" class="customer-city" placeholder="اختر البلدية">
+
+        <button class="confirm-btn">تأكيد الطلب</button>
+        <button class="close-btn">إغلاق</button>
+      </div>
+    `;
+
+    document.body.appendChild(popup);
+
+    popup.querySelector('.close-btn').onclick = () => popup.remove();
+
+    popup.querySelector('.confirm-btn').onclick = () => {
+      const size = popup.querySelectorAll('select')[0].value;
+      const color = popup.querySelectorAll('select')[1].value;
+      const quantity = popup.querySelector('input').value;
+      const firstName = popup.querySelector('.customer-name').value;
+      const lastName = popup.querySelector('.customer-lastname').value;
+      const phone = popup.querySelector('.customer-phone').value;
+      const wilaya = popup.querySelector('.customer-wilaya').value;
+      const city = popup.querySelector('.customer-city').value;
+
+      const order = {
+        product: productName,
+        size,
+        color,
+        quantity,
+        firstName,
+        lastName,
+        phone,
+        wilaya,
+        city,
+        date: new Date().toLocaleString()
+      };
+
+      let orders = JSON.parse(localStorage.getItem('orders')) || [];
+      orders.push(order);
+      localStorage.setItem('orders', JSON.stringify(orders));
+
+      alert('تم إرسال طلبك بنجاح ✅');
+      popup.remove();
+    }
+  })
+})
+
+function loginAdmin(){
+  const password = document.getElementById('adminPassword').value;
+
+  if(password === 'tclothes14'){
+    document.getElementById('adminDashboard').style.display = 'block';
+    loadOrders();
+  } else {
+    alert('كلمة السر خاطئة');
+  }
+}
+
+function loadOrders(){
+  const orders = JSON.parse(localStorage.getItem('orders')) || [];
+  const container = document.getElementById('ordersContainer');
+
+  container.innerHTML = '';
+
+  if(orders.length === 0){
+    container.innerHTML = '<p>لا توجد طلبات حالياً</p>';
+    return;
+  }
+
+  orders.forEach((order, index) => {
+    const card = document.createElement('div');
+    card.classList.add('order-card');
+
+    card.innerHTML = `
+      <h4>${order.product}</h4>
+      <p>📏 المقاس: ${order.size}</p>
+      <p>🎨 اللون: ${order.color}</p>
+      <p>📦 الكمية: ${order.quantity}</p>
+      <p>👤 الاسم: ${order.firstName} ${order.lastName}</p>
+      <p>📞 الهاتف: ${order.phone}</p>
+      <p>📍 الولاية: ${order.wilaya}</p>
+      <p>🏙️ البلدية: ${order.city}</p>
+      <p>🕒 ${order.date}</p>
+      <button onclick="deleteOrder(${index})">حذف الطلب</button>
+    `;
+
+    container.appendChild(card);
+  });
+}
+
+function deleteOrder(index){
+  let orders = JSON.parse(localStorage.getItem('orders')) || [];
+  orders.splice(index,1);
+  localStorage.setItem('orders', JSON.stringify(orders));
+  loadOrders();
+}
+</script>
+
+<style>
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.popup-content {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.popup-content h2 {
+  text-align: center;
+  color: #111827;
+}
+
+.popup-content select,
+.popup-content input {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+.confirm-btn {
+  background: #111827;
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.close-btn {
+  background: #ddd;
+  border: none;
+  padding: 12px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+</style>
+
+</body>
+</html>
